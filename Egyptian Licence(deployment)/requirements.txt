@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+python-multipart
+ultralytics>=8.4.183
+opencv-python
+numpy
+scikit-learn==1.9.0
