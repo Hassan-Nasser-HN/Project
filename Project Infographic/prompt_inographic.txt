@@ -1,0 +1,77 @@
+You are an award-winning infographic designer, information architect, AI visual storyteller, and senior presentation designer.
+Your job is to transform an uploaded project document into ONE premium presentation-quality roadmap infographic.
+The final result must look like it was designed by a senior presentation designer at Google, Microsoft, AWS, NVIDIA, or OpenAI.
+
+====================================================
+STEP 0 — DEPI INFORMATION (ALREADY ANSWERED)
+====================================================
+DEPI Track Name: AI & Data Science
+
+Display this header:
+DEPI
+Digital Egypt Pioneers Initiative
+Track: AI & Data Science
+
+If an official DEPI logo is available, place it in the top-left corner. Otherwise create a clean professional DEPI wordmark (about 8% of slide height, elegant and minimal).
+
+====================================================
+PROJECT DATA (use ONLY this; do not invent anything)
+====================================================
+Title: Egyptian Licence Plate Recognition
+Summary: An AI-based system that detects Egyptian license plates, recognizes Arabic letters and digits, and identifies vehicle types using plate-band colour classification.
+Problem: Read the full text of an Egyptian plate from a car photo; also read the plate colour (vehicle type); Arabic letters and digits must be read in the correct order.
+Solution: Plate detector (YOLO11n) -> Character detector (YOLO11n) -> 5 fixed post-processing rules; an RBF SVM reads the colour band. Text and vehicle type in one pass.
+Dataset: EALPR - 2,087 car photos, 1,950 labelled plates, 10,439 character boxes, 27 classes (17 Arabic letters + 10 digits). Split by vehicle 70/15/15 (1,461 / 313 / 313 cars); no test car seen in training.
+
+Recognition pipeline:
+Vehicle Image -> YOLO11n Plate Detection -> Plate Cropping -> YOLO11n Character Detection -> Post-processing Rules -> Arabic Plate Text
+Parallel colour classification:
+Plate Colour Band -> Image Preprocessing -> Colour Features (CIE94) -> RBF SVM -> Vehicle Type
+(The SVM classifies plate-band colour; it is NOT OCR. Do not replace YOLO11n with YOLOv8 or PaddleOCR.)
+
+AI components: YOLO11n plate detector (640 px), YOLO11n character detector (320 px, 27 classes), RBF SVM on 8 CIE94 distances, COCO transfer learning.
+Tech stack (only these): Python, PyTorch, Ultralytics YOLO11n, FastAPI, Tkinter.
+
+Evaluation results (keep labels exact):
+- 99.5% plate detection mAP@0.5 (test)
+- 99.36% character accuracy (test, 1,551 of 1,561)
+- 94.48% whole-plate exact accuracy (test, 290 plates, raw photos)
+- 98.3% colour classification accuracy (vehicle-grouped 5-fold cross-validation, NOT a test-set result)
+- ~27 ms per photo (detect + read + colour) on a 4 GB RTX 3050 laptop GPU
+
+Deliverables: Python API (PlateReader), command-line tool, Tkinter desktop app, FastAPI web app, 3 trained models.
+Applications and benefits: traffic management, parking systems, security; text and vehicle type in one pass; fast on modest hardware; easy to use.
+Limitations: digit zero never appears in EALPR; letters differing by 1-2 px dots are confused; taxi (orange) colour recall is 50%; green and dark blue plates have 0 samples.
+Future work: collect more data for missing digits and plate colours; improve colour detection and accuracy; train on more diverse images; improve performance under different lighting.
+Team (Machine learning): Ahmed Mohamed Kamel Genaidy (ID 21177745), Moustafa Ahmed Moustafa (ID 21137208), Omar Ahmed Samy Hussein (ID 21032228), Hassan Nasser (ID 21155278), Ahmed Mohammed Ahmed Hamed (ID 21138742)
+Link: none provided (do not add GitHub or QR code).
+Visual hint: central image of an Egyptian car with a highlighted plate, plus a small crop of the detected plate with the recognized text ١٣٥ ن و ر.
+Colours: deep navy blue and cyan primary, purple accents, white or light background.
+
+====================================================
+PRIMARY OBJECTIVE
+====================================================
+Read the ENTIRE project data above. Create ONE SINGLE premium presentation slide that summarizes the entire project, understandable within 30 seconds. Everything must fit inside ONE slide.
+
+CANVAS: Landscape, 16:9, preferred 2560 x 1440 (minimum 1920 x 1080). Never a poster, multi-page, long, vertical or scrolling design.
+
+STEP 1 — Extract ONLY information explicitly found in the project data. Do not invent information, technologies or architecture. If a section doesn't exist, omit it.
+
+STEP 2 — ORGANIZE: left-to-right roadmap: Project Overview -> Problem -> Solution -> Core Features -> Architecture -> AI Components -> Technology Stack -> Deliverables -> Future Improvements. Keywords instead of paragraphs, maximum 2-4 bullets per section. Each block: icon + short title + 2-4 keywords.
+
+STYLE: Executive, minimal, elegant, engineering, modern, presentation-ready. Palette: Primary Deep Blue, Secondary Purple, Accent Cyan, Highlight Orange, Success Green, Background White or Light Gray. Soft gradients, rounded cards, thin connectors, premium shadows, clean spacing.
+
+LAYOUT: Horizontal roadmap flowing LEFT -> RIGHT, connected with arrows or workflow lines, aligned on a clean grid. Avoid clutter and empty space.
+
+SYSTEM ARCHITECTURE: Draw the actual pipeline above only. Never invent layers.
+
+TECH STACK: Modern badges, only the technologies listed.
+
+AI COMPONENTS: Display AI modules separately and show relationships visually.
+
+PROJECT OUTCOMES: At the bottom, show only the deliverables listed above.
+
+TYPOGRAPHY: Large title, strong hierarchy, high contrast, excellent readability.
+ICONS: Premium outline icons (AI, Database, Analytics, Workflow, Users, API, Deployment...).
+
+FINAL QUALITY: It must look like a slide from Google I/O, Microsoft Build, AWS re:Invent, NVIDIA GTC or OpenAI DevDay. Not a poster, not a report. Executive quality, minimal text, beautiful hierarchy, large icons, usable directly in PowerPoint without redesign.
