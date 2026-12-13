@@ -24,7 +24,7 @@ car photo ──► plate detector ──► plate crop ──► character dete
 ## File structure
 
 ```
-DEPI-ANPR/
+desktop app/
 ├── README.md                     this file
 ├── RESULTS.md                    full results, comparison with the EALPR paper, limitations
 ├── requirements.txt              Python packages
@@ -96,6 +96,7 @@ The scripts create these folders when you run them (they are not in git):
 ## Quick start (uses the trained models)
 
 ```bash
+cd "desktop app"
 pip install -r requirements.txt
 python plate_gui.py                    # desktop app
 python plate_reader.py path/to/car.jpg # command line
@@ -112,7 +113,7 @@ for plate in reader.read("car.jpg"):
 
 ## Reproduce the training
 
-1. Download the EALPR dataset (Youssef et al., ACIRS 2022). Put it in `EALPR-master/`, which must contain the folders `EALPR Vechicles dataset`, `EALPR- Plates dataset` and `EALPR- LP characters dataset`. The dataset is not in this repository.
+1. Download the EALPR dataset (Youssef et al., ACIRS 2022). Put it in `desktop app/EALPR-master/`, which must contain the folders `EALPR Vechicles dataset`, `EALPR- Plates dataset` and `EALPR- LP characters dataset`. The dataset is not in this repository.
 2. Run:
 
 ```bash
