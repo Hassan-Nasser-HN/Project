@@ -1,0 +1,44 @@
+# ---- dataset and anything copied from it (not ours to redistribute) -------
+EALPR-master/
+prepared/
+demo_photos/
+# personal test photos of real cars / plates
+my_photos/
+# report figures are made from dataset photos
+report_figures/
+# the Colab upload zip contains the prepared dataset
+colab_upload/
+
+# documents and notebooks are kept out of this code repository
+*.docx
+*.ipynb
+
+# ---- pretrained weights: Ultralytics downloads these automatically --------
+/*.pt
+/weights/
+
+# ---- Python ----------------------------------------------------------------
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# ---- training outputs: keep only the final models and their metrics --------
+# trial runs
+runs/**/smoke_test*/
+# last-epoch weights (best.pt is the one that is used)
+runs/**/last.pt
+# Ultralytics' batch previews and annotated photos are dataset images
+runs/**/*.jpg
+runs/pipeline/annotated/
+runs/pipeline/demo/
+runs/pipeline/eval_*/failures/
+# long progress-bar logs
+runs/*_log.txt
+*.cache
+
+# ---- editors / OS ------------------------------------------------------------
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
