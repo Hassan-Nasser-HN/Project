@@ -1,4 +1,0 @@
-
-
-
-2-plate_detection:https://colab.research.google.com/drive/1LgWubPeEdEqHN9c1vsUTAPzJEes3eK4c?usp=sharing
