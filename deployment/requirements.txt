@@ -2,7 +2,8 @@ fastapi
 uvicorn
 python-multipart
 ultralytics>=8.4.183
-opencv-python
+opencv-python-headless
 numpy
-scikit-learn==1.9.0
+scikit-learn
+
 
